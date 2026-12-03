@@ -2,7 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "./ContactForm";
 
 /** Contact block (details + form). Used on the home page (#contact) and on /contact. */
-export default function ContactBlock({ id = "contact", title = "Let's Build Something Extraordinary", eyebrow = "Contact", h = "h2" }: { id?: string; title?: string; eyebrow?: string; h?: "h1" | "h2" }) {
+export default function ContactBlock({ id = "contact", title = "Let's Build Something Extraordinary", eyebrow = "Contact", h = "h2", lead = "Ready to transform your AEC business? Get in touch with our experts and discover how we can help you achieve your goals." }: { id?: string; title?: string; eyebrow?: string; h?: "h1" | "h2"; lead?: string }) {
   const H = h;
   return (
     <section className="section" id={id} aria-labelledby={`${id}-title`}>
@@ -10,7 +10,7 @@ export default function ContactBlock({ id = "contact", title = "Let's Build Some
         <div className="head center">
           <span className="eyebrow">{eyebrow}</span>
           <H id={`${id}-title`} data-split style={h === "h1" ? { fontSize: "clamp(2rem,4.6vw,3.9rem)" } : undefined}>{title}</H>
-          <p data-reveal>Ready to transform your AEC business? Get in touch with our experts and discover how we can help you achieve your goals.</p>
+          <p data-reveal>{lead}</p>
         </div>
         <div className="contact-grid">
           <div className="info">
