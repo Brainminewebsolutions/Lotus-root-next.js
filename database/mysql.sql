@@ -142,6 +142,7 @@ CREATE TABLE IF NOT EXISTS `leads` (
   `name`       VARCHAR(150)  NOT NULL DEFAULT '',
   `email`      VARCHAR(190)  NOT NULL DEFAULT '',
   `phone`      VARCHAR(40)   NOT NULL DEFAULT '',
+  `company`    VARCHAR(190)  NOT NULL DEFAULT '',
   `message`    VARCHAR(2000) NOT NULL DEFAULT '',
   `page_title` VARCHAR(200)  NOT NULL DEFAULT '',
   `page_url`   VARCHAR(500)  NOT NULL DEFAULT '',

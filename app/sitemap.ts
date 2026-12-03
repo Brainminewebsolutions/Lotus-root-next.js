@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { projects, projectSlug } from "@/data/projectsData";
 
 const BASE_URL = "https://www.thelotusroots.co.uk";
 
@@ -160,5 +161,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...mainPages, ...digitalEngineeringPages, ...standalonePages, ...seoServicePages, ...bimPages];
+  // Pages added with the new design, and the project detail pages
+  const newPages: MetadataRoute.Sitemap = [
+    "mep-bim-modeling-services",
+    "hvac-bim-modeling-coordination",
+    "electrical-bim-modeling",
+    "plumbing-bim-modeling-services",
+    "data-centre-bim-consultant",
+    "bim-fire-safety-services",
+    "hvac-duct-shop-drawings",
+    "mep-drawings-cad-services",
+    "bim-services",
+    "architectural-design-services",
+    "site-map",
+    ...projects.map((p) => `projects/${projectSlug(p)}`),
+  ].map((path) => ({
+    url: `${BASE_URL}/${path}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...mainPages, ...digitalEngineeringPages, ...standalonePages, ...seoServicePages, ...bimPages, ...newPages];
 }
