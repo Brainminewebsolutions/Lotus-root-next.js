@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { Label } from "./Btn";
 import { submitEnquiry } from "@/lib/lr/enquiry";
@@ -19,7 +20,8 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 export default function ContactForm({ formName = "Contact form" }: { formName?: string }) {
   const [errors, setErrors] = useState<Errors>({});
-  const [state, setState] = useState<"idle" | "sending" | "ok" | "err">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "err">("idle");
+  const router = useRouter();
   const [note, setNote] = useState("");
 
   async function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
@@ -42,10 +44,9 @@ export default function ContactForm({ formName = "Contact form" }: { formName?: 
     setNote("");
     const ok = await submitEnquiry({ name: v("name"), email: v("email"), phone: v("phone"), company: v("company"), message: v("message"), service: v("service"), formName });
     if (ok) {
-      setState("ok");
-      setNote("Thank you. Your message has been sent and we will be in touch shortly.");
-      form.reset();
       (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer?.push({ event: "generate_lead", form_name: formName });
+      // The button stays in "Sending..." until the thank-you page replaces this one.
+      router.push("/thank-you");
     } else {
       setState("err");
       setNote("We could not send that just now. Please email sales@thelotusroots.co.uk or call +44 7833 818001.");
@@ -95,7 +96,7 @@ export default function ContactForm({ formName = "Contact form" }: { formName?: 
           <Label>{state === "sending" ? "Sending..." : "Send Message"}</Label>
         </button>
       </div>
-      <p className={`note full${state === "ok" ? " ok" : ""}`} role="status" aria-live="polite">{note}</p>
+      <p className="note full" role="status" aria-live="polite">{note}</p>
     </form>
   );
 }

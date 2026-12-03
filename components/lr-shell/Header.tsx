@@ -33,7 +33,7 @@ const Header = () => {
   const links = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   const isHome = pathname === '/';
-  const onServicePage = !isHome && !pathname.startsWith('/projects') && !pathname.startsWith('/product') && !pathname.startsWith('/contact') && !pathname.startsWith('/blog') && !pathname.startsWith('/admin');
+  const onServicePage = !isHome && !pathname.startsWith('/projects') && !pathname.startsWith('/product') && !pathname.startsWith('/contact') && !pathname.startsWith('/thank-you') && !pathname.startsWith('/blog') && !pathname.startsWith('/admin');
   const active = isHome
     ? spy
     : pathname.startsWith('/projects') ? 'work'
